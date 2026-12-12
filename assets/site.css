@@ -307,6 +307,11 @@ mark.todo { background: var(--yellow); color: #16171A; padding: 0 4px; font-weig
 .organizer-quote figcaption b { color: var(--blue); font-weight: 400; }
 @media (max-width: 900px) { .organizer-quotes { grid-template-columns: 1fr; } .organizer-quote, .organizer-quote:first-child, .organizer-quote:not(:last-child), .organizer-quote:last-child { padding: 28px 0; border-right: 0; border-bottom: 1px solid var(--line-strong); } .organizer-quote:last-child { border-bottom: 0; } }
 @media (max-width: 520px) { .speak-quote { flex-direction: column; } }
+/* stage photo under the organizer quotes: photo left, caption at its foot on the right */
+.speak-photo { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 40px); align-items: end; margin: clamp(52px, 8vh, 84px) 0 0; }
+.speak-photo img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); box-shadow: var(--shadow-tile-ink); }
+.speak-photo figcaption { display: flex; flex-direction: column; gap: 5px; padding-bottom: 4px; font-family: var(--mono); font-size: var(--t-mono-size-sm); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 760px) { .speak-photo { grid-template-columns: 1fr; gap: 16px; } }
 
 /* ---------- work impact ---------- */
 .work-impact { margin: 0 0 clamp(52px, 8vh, 84px); }
