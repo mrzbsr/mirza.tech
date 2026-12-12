@@ -231,6 +231,19 @@ mark.todo { background: var(--yellow); color: #16171A; padding: 0 4px; font-weig
 .quote-stack { display: flex; flex-direction: column; gap: 24px; margin: 30px 0 34px; }
 .quote-stack .inline-quote { margin: 0; }
 
+/* ---------- testimonial quotes: shared opening mark ----------
+   Every testimonial figure gets the same oversized opening mark, so a quote
+   is recognisable before it is read. Sized in em, so it scales with each
+   quote's own type size. Decorative: the second content line gives it empty
+   alt text where supported, the first is the fallback. */
+:is(.builder-quote, .organizer-quote, .about-quote, .colleague-quote) blockquote::before {
+  content: "\201C";
+  content: "\201C" / "";
+  display: block; height: 0.5em; margin-left: -0.04em;
+  font-size: 3.6em; font-weight: 700; line-height: 1; color: var(--blue);
+}
+.builder-quote blockquote::before { color: var(--accent-on-dark); }
+
 /* ---------- speaking ---------- */
 .speak-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr); gap: clamp(44px, 6vw, 84px); align-items: start; }
 .speak-watch { grid-column: 1; grid-row: 1; }
@@ -329,11 +342,11 @@ mark.todo { background: var(--yellow); color: #16171A; padding: 0 4px; font-weig
 .builder-copy .cta { color: #FFFFFF; }
 .builder-copy .cta .label { border-bottom-color: var(--yellow); }
 .builder-copy .cta .ar { color: var(--yellow); }
-.builder-quote { margin: 0; padding-left: 28px; border-left: 1px solid var(--line-on-dark); align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+.builder-quote { margin: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
 .builder-quote blockquote { margin: 0 0 22px; font-family: var(--display); font-weight: 700; font-size: clamp(20px, 2vw, 27px); line-height: 1.3; letter-spacing: -0.02em; color: var(--on-dark); }
 .builder-quote figcaption { font-family: var(--mono); font-size: var(--t-mono-size-sm); letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark-muted); }
 #speaking { background: var(--bg-thesis); }
-@media (max-width: 820px) { .advisory-grid, .builder-band { grid-template-columns: 1fr; } .advisory-grid { gap: 22px; } .advisory-card { grid-row: auto; grid-template-rows: auto minmax(2.25em, auto) 1fr; } .builder-quote { padding: 28px 0 0; border-left: 0; border-top: 1px solid var(--line-on-dark); } }
+@media (max-width: 820px) { .advisory-grid, .builder-band { grid-template-columns: 1fr; } .advisory-grid { gap: 22px; } .advisory-card { grid-row: auto; grid-template-rows: auto minmax(2.25em, auto) 1fr; } .builder-quote { padding: 28px 0 0; border-top: 1px solid var(--line-on-dark); } }
 .gen-strip { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 14px; align-items: stretch; }
 .gen-arrow { align-self: center; font-size: 26px; color: var(--blue); }
 .gen-card { border: 2px solid var(--ink); background: var(--bg); padding: 24px 26px 26px; box-shadow: var(--shadow-tile-ink); display: flex; flex-direction: column; }
@@ -455,7 +468,7 @@ html.js .folio-list li { opacity: 0; transform: translateY(8px); transition: opa
 .about-left, .about-right { min-width: 0; }
 .about-right .about-photo { margin: 0; }
 .about-right .about-quote { margin-top: 32px; }
-.about-quote { margin: clamp(36px, 6vh, 60px) 0 0; padding: 22px 0 0 24px; border-top: 1px solid var(--line-strong); border-left: 3px solid var(--blue); }
+.about-quote { margin: clamp(36px, 6vh, 60px) 0 0; padding: 22px 0 0; border-top: 1px solid var(--line-strong); }
 .about-quote blockquote { margin: 0 0 14px; max-width: 42ch; font-family: var(--display); font-weight: 700; font-size: clamp(18px, 1.65vw, 22px); line-height: 1.38; letter-spacing: -0.015em; color: var(--ink); }
 .about-quote figcaption { font-family: var(--mono); font-size: var(--t-mono-size-sm); letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); }
 .about-linkedin { margin-top: 28px; }
