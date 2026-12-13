@@ -472,19 +472,20 @@ html.js .folio-list li { opacity: 0; transform: translateY(8px); transition: opa
 .about-quote blockquote { margin: 0 0 14px; max-width: 42ch; font-family: var(--display); font-weight: 700; font-size: clamp(18px, 1.65vw, 22px); line-height: 1.38; letter-spacing: -0.015em; color: var(--ink); }
 .about-quote figcaption { font-family: var(--mono); font-size: var(--t-mono-size-sm); letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); }
 .about-linkedin { margin-top: 28px; }
-/* reference quotes under the journey: quotes stacked in the first column, the stage photo in the second */
+/* reference quotes under the journey: the stage photo in the first column, quotes stacked in the second.
+   The quotes come first in the markup, so they stay first when the columns collapse; the photo is reordered on wide screens. */
 .colleague-quotes { --ref-pad: clamp(24px, 2.6vw, 32px); margin-top: clamp(52px, 8vh, 84px); }
 .colleague-quotes > .k { margin: 0 0 18px; font-family: var(--mono); font-size: var(--t-mono-size); letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); }
-.colleague-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0 clamp(36px, 5vw, 72px); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line-strong); }
+.colleague-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 clamp(36px, 5vw, 72px); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line-strong); }
 .colleague-quote { margin: 0; padding: var(--ref-pad) 0; }
 .colleague-quote + .colleague-quote { border-top: 1px solid var(--line-strong); }
 .colleague-quote blockquote { margin: 0 0 18px; font-family: var(--display); font-weight: 700; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.38; letter-spacing: -0.015em; color: var(--ink); }
 .colleague-quote figcaption, .stage-photo figcaption { display: flex; flex-direction: column; gap: 5px; font-family: var(--mono); font-size: var(--t-mono-size-sm); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .colleague-quote figcaption b { color: var(--blue); font-weight: 400; }
 /* the photo takes its height from the quotes column: zero intrinsic height, then flex-grown and cropped to fit */
-.stage-photo { display: flex; flex-direction: column; gap: 14px; min-height: 0; margin: 0; padding: var(--ref-pad) 0; }
+.stage-photo { order: -1; display: flex; flex-direction: column; gap: 14px; min-height: 0; margin: 0; padding: var(--ref-pad) 0; }
 .stage-photo img { flex: 1 1 0; width: 100%; height: 0; min-height: 280px; object-fit: cover; object-position: 50% 30%; border: 2px solid var(--ink); box-shadow: var(--shadow-tile-ink); }
-@media (max-width: 900px) { .colleague-grid { grid-template-columns: 1fr; } .stage-photo { border-top: 1px solid var(--line-strong); } .stage-photo img { flex: none; height: auto; min-height: 0; aspect-ratio: 4 / 3; } }
+@media (max-width: 900px) { .colleague-grid { grid-template-columns: 1fr; } .stage-photo { order: 0; border-top: 1px solid var(--line-strong); } .stage-photo img { flex: none; height: auto; min-height: 0; aspect-ratio: 4 / 3; } }
 @media (max-width: 900px) { .about-columns { grid-template-columns: 1fr; gap: 54px; } .about-right { max-width: 520px; } }
 
 /* ---------- speaker kit ---------- */
