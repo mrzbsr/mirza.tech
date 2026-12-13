@@ -484,6 +484,8 @@ html.js .folio-list li { opacity: 0; transform: translateY(8px); transition: opa
 .colleague-quote figcaption b { color: var(--blue); font-weight: 400; }
 /* the photo takes its height from the quotes column: zero intrinsic height, then flex-grown and cropped to fit */
 .stage-photo { order: -1; display: flex; flex-direction: column; gap: 14px; min-height: 0; margin: 0; padding: var(--ref-pad) 0; }
+/* one caption line: talk and date on the left, credit on the right; the credit wraps below when the column is too narrow */
+.stage-photo figcaption { flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 5px 24px; }
 .stage-photo img { flex: 1 1 0; width: 100%; height: 0; min-height: 280px; object-fit: cover; object-position: 50% 30%; border: 2px solid var(--ink); box-shadow: var(--shadow-tile-ink); }
 @media (max-width: 900px) { .colleague-grid { grid-template-columns: 1fr; } .stage-photo { order: 0; border-top: 1px solid var(--line-strong); } .stage-photo img { flex: none; height: auto; min-height: 0; aspect-ratio: 4 / 3; } }
 @media (max-width: 900px) { .about-columns { grid-template-columns: 1fr; gap: 54px; } .about-right { max-width: 520px; } }
